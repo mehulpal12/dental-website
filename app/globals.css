@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Font Families */
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-geist-sans), 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback', monospace;
+
+  /* UI Component Border Radii Mapping */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Layout Context Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Application Specific Layout Elements */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Premium Multi-tier Data Color System */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Custom Identity Mapping */
+  --color-neutral-dark: var(--neutral-dark);
+  --color-neutral-gray: var(--neutral-gray);
+  --color-primary-light: var(--primary-light);
+}
+
+:root {
+  color-scheme: light;
+  
+  /* Core Brand Identity Layout (Derived from new brand colors image) */
+  --background: #F8FAFC;          /* Clean slate-white canvas background (Tertiary) */
+  --foreground: #1E293B;          /* Premium slate obsidian text (Neutral) */
+  
+  /* Panel and Dynamic Surface Elements */
+  --card: #ffffff;                /* Pure white surface blocks */
+  --card-foreground: #1E293B;     
+  --popover: #ffffff;             
+  --popover-foreground: #1E293B;  
+  
+  /* Branding Tone Definitions */
+  --primary: #0056D2;             /* New Royal Blue primary brand color */
+  --primary-foreground: #ffffff;  
+  --secondary: #EBF3FF;           /* Ice Blue / Soft Tint secondary color */
+  --secondary-foreground: #0056D2;
+  
+  /* Custom Neutrals */
+  --neutral-dark: #1E293B;        /* Neutral from design spec */
+  --neutral-gray: #64748B;        /* Slate gray for clean contrast details */
+  --primary-light: #60A5FA;       /* Radiant sky blue for smooth gradient offsets */
+
+  /* Muted Structural Accents */
+  --muted: #F1F5F9;               
+  --muted-foreground: #64748B;    
+  --accent: #0056D2;              
+  --accent-foreground: #ffffff;   
+  
+  /* Functional Utility Enforcements */
+  --destructive: #dc2626;         
+  --border: #E2E8F0;              
+  --input: #ffffff;               
+  --ring: #0056D2;                
+  
+  /* Data Visualization & Secondary Grid Accents */
+  --chart-1: #0056D2;             
+  --chart-2: #3B82F6;             
+  --chart-3: #10B981;             
+  --chart-4: #EBF3FF;             
+  --chart-5: #64748B;
+
+  /* Global Structural Architecture Specs */
+  --radius: 0.75rem;              
+  
+  /* App Shell & Sidebar Implementations */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1E293B;
+  --sidebar-primary: #0056D2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #EBF3FF;
+  --sidebar-accent-foreground: #0056D2;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #0056D2;
+}
+
+.dark {
+  color-scheme: dark;
+  
+  /* Midnight Dental Operations Palette (Premium slate dark mode) */
+  --background: #0F172A;          /* Deep Slate-900 background */
+  --foreground: #F8FAFC;          /* Clean slate-50 high contrast text */
+  
+  /* Surfaces */
+  --card: #1E293B;                /* slate-800 elevated cards */
+  --card-foreground: #F8FAFC;
+  --popover: #1E293B;
+  --popover-foreground: #F8FAFC;
+  
+  /* Dark Identity Action Tokens */
+  --primary: #3B82F6;             
+  --primary-foreground: #0F172A;
+  --secondary: #1E293B;           
+  --secondary-foreground: #F8FAFC;
+  
+  /* Custom Neutrals in Dark Mode */
+  --neutral-dark: #F8FAFC;        
+  --neutral-gray: #94A3B8;        
+  --primary-light: #60A5FA;
+
+  /* UI Separation States */
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --accent: #3B82F6;              
+  --accent-foreground: #0F172A;   
+  --destructive: #EF4444;        
+  
+  /* Interaction Bounds */
+  --border: #334155;              
+  --input: #1E293B;               
+  --ring: #3B82F6;                
+  
+  /* Visual Metric Bindings */
+  --chart-1: #3B82F6;
+  --chart-2: #60A5FA;
+  --chart-3: #10B981;
+  --chart-4: #1E293B;
+  --chart-5: #94A3B8;
+  
+  /* Sidebar Architecture Specifics */
+  --sidebar: #1E293B;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #3B82F6;
+  --sidebar-primary-foreground: #0F172A;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #334155;
+  --sidebar-ring: #3B82F6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: #0F172A;
+    --foreground: #F8FAFC;
+    --card: #1E293B;
+    --card-foreground: #F8FAFC;
+    --popover: #1E293B;
+    --popover-foreground: #F8FAFC;
+    --primary: #3B82F6;
+    --primary-foreground: #0F172A;
+    --secondary: #1E293B;
+    --secondary-foreground: #F8FAFC;
+    --neutral-dark: #F8FAFC;
+    --neutral-gray: #94A3B8;
+    --primary-light: #60A5FA;
+    --muted: #1E293B;
+    --muted-foreground: #94A3B8;
+    --accent: #3B82F6;
+    --accent-foreground: #0F172A;
+    --destructive: #EF4444;
+    --border: #334155;
+    --input: #1E293B;
+    --ring: #3B82F6;
+    --chart-1: #3B82F6;
+    --chart-2: #60A5FA;
+    --chart-3: #10B981;
+    --chart-4: #1E293B;
+    --chart-5: #94A3B8;
+    --sidebar: #1E293B;
+    --sidebar-foreground: #F8FAFC;
+    --sidebar-primary: #3B82F6;
+    --sidebar-primary-foreground: #0F172A;
+    --sidebar-accent: #334155;
+    --sidebar-accent-foreground: #F8FAFC;
+    --sidebar-border: #334155;
+    --sidebar-ring: #3B82F6;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+}
